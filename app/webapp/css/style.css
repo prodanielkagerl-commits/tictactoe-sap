@@ -1,0 +1,15 @@
+.gameBoard .sapMBtn {
+    min-width: 5.5rem;
+    height: 5.5rem;
+}
+
+.gameBoard .sapMBtnInner {
+    font-size: 1.75rem;
+}
+
+@media (max-width: 600px) {
+    .gameBoard .sapMBtn {
+        min-width: 4.5rem;
+        height: 4.5rem;
+    }
+}

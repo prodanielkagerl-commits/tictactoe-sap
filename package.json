@@ -1,0 +1,25 @@
+{
+  "name": "tictactoe-sap-cap-ui5",
+  "version": "1.0.0",
+  "description": "Tic-Tac-Toe with SAP CAP backend, SAPUI5 frontend and optional AI bot",
+  "private": true,
+  "scripts": {
+    "start": "cds run",
+    "watch": "cds watch"
+  },
+  "dependencies": {
+    "@cap-js/sqlite": "^1.9.0",
+    "@sap/cds": "^8.7.1",
+    "axios": "^1.9.0"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^8.7.1"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite"
+      }
+    }
+  }
+}

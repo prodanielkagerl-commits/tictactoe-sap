@@ -1,0 +1,106 @@
+<mvc:View
+    controllerName="tictactoe.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <App>
+        <Page title="Tic-Tac-Toe | SAP CAP + UI5">
+            <content>
+                <VBox class="sapUiResponsiveContentPadding" width="100%">
+                    <Panel headerText="Nueva sesión" class="sapUiSmallMarginBottom">
+                        <content>
+                            <l:VerticalLayout width="100%" class="sapUiSmallMargin">
+                                <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+                                    <Label text="Modo" width="7rem" class="sapUiTinyMarginEnd" />
+                                    <Select selectedKey="{view>/gameMode}" width="14rem" change="onModeChange">
+                                        <items>
+                                            <core:Item key="HumanVsHuman" text="Humano vs Humano" />
+                                            <core:Item key="HumanVsBot" text="Humano vs Bot" />
+                                        </items>
+                                    </Select>
+                                </l:HorizontalLayout>
+                                <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+                                    <Label text="Serie" width="7rem" class="sapUiTinyMarginEnd" />
+                                    <Select selectedKey="{view>/bestOf}" width="14rem">
+                                        <items>
+                                            <core:Item key="3" text="Mejor de 3" />
+                                            <core:Item key="5" text="Mejor de 5" />
+                                            <core:Item key="7" text="Mejor de 7" />
+                                        </items>
+                                    </Select>
+                                </l:HorizontalLayout>
+                                <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom" visible="{view>/isBotMode}">
+                                    <Label text="Dificultad" width="7rem" class="sapUiTinyMarginEnd" />
+                                    <Select selectedKey="{view>/botDifficulty}" width="14rem">
+                                        <items>
+                                            <core:Item key="easy" text="Fácil" />
+                                            <core:Item key="medium" text="Media" />
+                                            <core:Item key="hard" text="Difícil" />
+                                        </items>
+                                    </Select>
+                                </l:HorizontalLayout>
+                                <Button text="Iniciar sesión" type="Emphasized" press="onCreateSession" width="14rem" />
+                            </l:VerticalLayout>
+                        </content>
+                    </Panel>
+
+                    <Panel headerText="Estado de sesión" class="sapUiSmallMarginBottom">
+                        <content>
+                            <VBox class="sapUiSmallMargin">
+                                <Text text="{view>/statusText}" class="sapUiTinyMarginBottom" />
+                                <Text text="Puntaje X: {view>/scoreX} | O: {view>/scoreO} | Empates: {view>/draws}" class="sapUiTinyMarginBottom" />
+                                <Text text="Partida actual: {view>/matchNumber} de {view>/bestOf}" class="sapUiTinyMarginBottom" />
+                                <Button text="Reanudar sesión activa" press="onResumeActiveSession" width="14rem" class="sapUiTinyMarginBottom" />
+                                <Button text="Siguiente partida" press="onStartNextMatch" enabled="{view>/canStartNextMatch}" width="14rem" />
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <Panel headerText="Tablero" class="sapUiSmallMarginBottom">
+                        <content>
+                            <VBox alignItems="Center" class="sapUiSmallMargin">
+                                <l:Grid defaultSpan="L4 M4 S4" width="18rem" class="gameBoard">
+                                    <Button text="{view>/board/0}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="0" /></customData></Button>
+                                    <Button text="{view>/board/1}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="1" /></customData></Button>
+                                    <Button text="{view>/board/2}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="2" /></customData></Button>
+                                    <Button text="{view>/board/3}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="3" /></customData></Button>
+                                    <Button text="{view>/board/4}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="4" /></customData></Button>
+                                    <Button text="{view>/board/5}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="5" /></customData></Button>
+                                    <Button text="{view>/board/6}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="6" /></customData></Button>
+                                    <Button text="{view>/board/7}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="7" /></customData></Button>
+                                    <Button text="{view>/board/8}" press="onCellPress" enabled="{view>/isBoardEnabled}" class="boardCell"><customData><core:CustomData key="index" value="8" /></customData></Button>
+                                </l:Grid>
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <Panel headerText="Historial de partidas (sesión actual)" class="sapUiSmallMarginBottom">
+                        <content>
+                            <List items="{view>/matchHistory}">
+                                <StandardListItem title="{view>title}" description="{view>description}" />
+                            </List>
+                        </content>
+                    </Panel>
+
+                    <Panel headerText="Historial de sesiones">
+                        <content>
+                            <List items="{view>/sessionHistory}">
+                                <ObjectListItem
+                                    title="{view>title}"
+                                    intro="{view>intro}"
+                                    number="{view>number}"
+                                    numberUnit="{view>numberUnit}"
+                                    type="Active"
+                                    press="onSessionHistoryPress"
+                                />
+                            </List>
+                        </content>
+                    </Panel>
+                </VBox>
+            </content>
+        </Page>
+    </App>
+</mvc:View>
